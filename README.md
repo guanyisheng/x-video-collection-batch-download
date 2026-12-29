@@ -1,17 +1,21 @@
-# X Media Collector
+# 路南X助手
 
-X（Twitter）个人媒体收藏管理器。以 ScriptCat / Tampermonkey 用户脚本运行，用来整理点赞和书签里的图片、视频、GIF，并支持搜索、标签和批量下载。
+<p align="center">
+  <img src="assets/logo.png" alt="路南X助手" width="96" height="96">
+</p>
 
-当前版本：`1.0.9`
+路南X助手是一款 ScriptCat / Tampermonkey 用户脚本，用来整理 X（Twitter）点赞和书签里的图片、视频、GIF，并支持搜索、标签和批量下载。
+
+当前版本：`1.1.0`
 
 ## 安装
 
 1. 安装 [ScriptCat](https://docs.scriptcat.org/) 或 Tampermonkey。
 2. 打开安装地址并确认安装：
 
-   https://raw.githubusercontent.com/guanyisheng/gb/main/dist/x-media-collector.user.js
+   https://raw.githubusercontent.com/guanyisheng/x-video-collection-batch-download/main/dist/x-media-collector.user.js
 
-3. 登录 [x.com](https://x.com)，页面右下角会出现「媒体收藏」入口。也可以用脚本菜单打开管理页。
+3. 登录 [x.com](https://x.com)，页面右下角会出现「路南X助手」入口。也可以用脚本菜单打开管理页。
 
 管理页地址：
 
@@ -19,12 +23,14 @@ X（Twitter）个人媒体收藏管理器。以 ScriptCat / Tampermonkey 用户�
 https://x.com/home#xmc
 ```
 
+如果之前安装过旧名称脚本，请用上面的地址重新安装一次，之后即可按新仓库自动更新。
+
 ## 自动更新
 
 脚本已写入更新地址：
 
-- 检查版本：https://raw.githubusercontent.com/guanyisheng/gb/main/dist/x-media-collector.meta.js
-- 下载脚本：https://raw.githubusercontent.com/guanyisheng/gb/main/dist/x-media-collector.user.js
+- 检查版本：https://raw.githubusercontent.com/guanyisheng/x-video-collection-batch-download/main/dist/x-media-collector.meta.js
+- 下载脚本：https://raw.githubusercontent.com/guanyisheng/x-video-collection-batch-download/main/dist/x-media-collector.user.js
 
 脚本管理器会按 `@updateURL` 自动检查。管理页启动时也会检查一次；如果发现新版本，会提示，并可在「设置 → 插件更新」里打开安装页。
 

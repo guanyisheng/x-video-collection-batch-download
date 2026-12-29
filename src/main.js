@@ -44,9 +44,11 @@ function xmcInjectLauncher() {
   const btn = document.createElement('button');
   btn.id = 'xmc-launcher';
   btn.type = 'button';
-  btn.title = '打开 X Media Collector（媒体收藏管理器）';
-  btn.innerHTML = `${xmcIcon('sparkles', 16)}<span>媒体收藏</span>`;
-  btn.style.cssText = 'position:fixed;right:18px;bottom:84px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(135deg,#1d9bf0,#7c5cff);color:#fff;font:600 12.5px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;box-shadow:0 10px 30px rgba(29,155,240,.35);cursor:pointer;';
+  btn.title = '打开 路南X助手';
+  btn.innerHTML = `${xmcLogoHTML(22, 'xmc-launcher-logo')}<span>路南X助手</span>`;
+  btn.style.cssText = 'position:fixed;right:18px;bottom:84px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(135deg,#1d9bf0,#7c5cff);color:#fff;font:600 12.5px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;box-shadow:0 10px 30px rgba(29,155,240,.35);cursor:pointer;';
+  const logo = btn.querySelector('img');
+  if (logo) logo.style.cssText = 'width:22px;height:22px;border-radius:7px;display:block;object-fit:cover;';
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -58,17 +60,17 @@ function xmcInjectLauncher() {
 function xmcRegisterMenu() {
   if (typeof GM_registerMenuCommand !== 'function') return;
   try {
-    GM_registerMenuCommand('打开 X 媒体收藏管理器', () => xmcOpenDashboard());
+    GM_registerMenuCommand('打开 路南X助手', () => xmcOpenDashboard());
     GM_registerMenuCommand('从当前页面采集已加载推文（备用）', async () => {
       try {
         const res = await DomCollector.collectVisibleTweets();
         if (!res.ok) {
-          window.alert('X Media Collector：' + res.error);
+          window.alert('路南X助手：' + res.error);
         } else {
-          window.alert(`X Media Collector：已采集 ${res.success} 条推文（失败 ${res.failed}），来源：${res.source === 'like' ? '点赞' : '书签'}。\n打开管理器即可查看。`);
+          window.alert(`路南X助手：已采集 ${res.success} 条推文（失败 ${res.failed}），来源：${res.source === 'like' ? '点赞' : '书签'}。\n打开管理器即可查看。`);
         }
       } catch (err) {
-        window.alert('X Media Collector：采集失败 - ' + (err?.message || err));
+        window.alert('路南X助手：采集失败 - ' + (err?.message || err));
       }
     });
   } catch (err) {
@@ -140,7 +142,7 @@ function xmcRegisterMenu() {
           try {
             if (typeof GM_notification === 'function') {
               GM_notification({
-                title: 'X Media Collector 有新版本',
+                title: '路南X助手 有新版本',
                 text: `当前 ${result.current}，最新 ${result.latest}。打开脚本安装页即可更新。`,
                 timeout: 8000,
                 onclick: () => Updater.openInstallPage()

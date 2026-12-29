@@ -92,7 +92,7 @@ const Storage = {
 
   async importData(data, { merge = true } = {}) {
     if (!data || data.format !== 'xmc-backup') {
-      throw new Error('不是有效的 X Media Collector 备份文件');
+      throw new Error('不是有效的 路南X助手 备份文件');
     }
     const allowed = ['accounts', 'tweets', 'media', 'tags', 'tweet_tags', 'media_tags', 'downloads', 'sync_state'];
     const report = {};

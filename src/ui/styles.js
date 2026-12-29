@@ -97,9 +97,10 @@ const UI_CSS = `
 #xmc-root .xmc-brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 16px; }
 #xmc-root .xmc-brand-logo {
   width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #1d9bf0 0%, #4f8dff 50%, #7c5cff 100%);
-  color: #fff; box-shadow: 0 8px 22px rgba(29, 155, 240, 0.35); flex-shrink: 0;
+  background: transparent; overflow: hidden; flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(29, 155, 240, 0.28);
 }
+#xmc-root .xmc-logo-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
 #xmc-root .xmc-brand-title { font-size: 15px; font-weight: 750; letter-spacing: 0.01em; line-height: 1.15; }
 #xmc-root .xmc-brand-sub { font-size: 10.5px; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px; }
 #xmc-root .xmc-nav { display: flex; flex-direction: column; gap: 3px; overflow-y: auto; flex: 1; padding: 2px 0; }
@@ -583,7 +584,7 @@ const UI_CSS = `
 }
 #xmc-root .xmc-login-logo {
   width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg, #1d9bf0, #7c5cff); color: #fff; box-shadow: 0 14px 36px rgba(29,155,240,.35);
+  background: transparent; overflow: hidden; box-shadow: 0 14px 36px rgba(29,155,240,.28);
 }
 #xmc-root .xmc-login-title { font-size: 19px; font-weight: 760; }
 #xmc-root .xmc-login-text { font-size: 13px; color: var(--text-2); line-height: 1.65; }

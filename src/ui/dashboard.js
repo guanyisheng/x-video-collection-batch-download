@@ -112,6 +112,7 @@ const Dashboard = {
   async init(root) {
     this.root = root;
     this.state = this.createState();
+    try { document.title = '路南X助手'; } catch {}
     root.innerHTML = this.shellHTML();
     this.cacheEls();
     this.applyTheme();
@@ -142,10 +143,10 @@ const Dashboard = {
     return `<div class="xmc-shell">
       <aside class="xmc-sidebar">
         <div class="xmc-brand">
-          <div class="xmc-brand-logo">${xmcIcon('logo', 21)}</div>
+          <div class="xmc-brand-logo">${xmcLogoHTML(36)}</div>
           <div class="xmc-brand-text">
-            <div class="xmc-brand-title">X Media</div>
-            <div class="xmc-brand-sub">Collector</div>
+            <div class="xmc-brand-title">路南X助手</div>
+            <div class="xmc-brand-sub">视频收藏</div>
           </div>
         </div>
         <nav class="xmc-nav" id="xmc-nav"></nav>
@@ -791,8 +792,8 @@ const Dashboard = {
   loginHTML() {
     return `<div class="xmc-login-wrap">
       <div class="xmc-login-card">
-        <div class="xmc-login-logo">${xmcIcon('logo', 30)}</div>
-        <div class="xmc-login-title">连接你的 X 账号</div>
+        <div class="xmc-login-logo">${xmcLogoHTML(60)}</div>
+        <div class="xmc-login-title">路南X助手</div>
         <div class="xmc-login-text">${xmcEsc(this.state.login.reason || '请先在浏览器中登录 x.com，脚本会自动识别当前账号。')}<br>脚本只复用浏览器登录态，不会索要密码，也不会把数据上传到任何服务器。</div>
         <div class="xmc-login-actions">
           <button class="xmc-btn xmc-btn-primary" data-action="open-login">${xmcIcon('external', 15)} 打开 X 登录</button>
@@ -2747,7 +2748,7 @@ const Dashboard = {
         try {
           if (typeof GM_notification === 'function') {
             GM_notification({
-              title: 'X Media Collector 有新版本',
+              title: '路南X助手 有新版本',
               text: `当前 ${result.current}，最新 ${result.latest}。打开管理器设置即可更新。`,
               timeout: 8000
             });
@@ -2800,7 +2801,7 @@ const Dashboard = {
       const text = await file.text();
       const data = JSON.parse(text);
       if (!data || data.format !== 'xmc-backup') {
-        this.toast('不是有效的 X Media Collector 备份文件', 'error');
+        this.toast('不是有效的 路南X助手 备份文件', 'error');
         return;
       }
       if (!window.confirm(`确定导入备份「${file.name}」吗？\n将按主键合并到本地数据，不会删除现有收藏。`)) return;

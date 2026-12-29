@@ -14,7 +14,7 @@ const DomCollector = {
     }
     const accountId = KV.get('currentAccount', '');
     if (!accountId) {
-      return { ok: false, error: '尚未识别账号，请先打开一次 X 媒体收藏管理器' };
+      return { ok: false, error: '尚未识别账号，请先打开一次 路南X助手' };
     }
     const articles = Array.from(document.querySelectorAll('article[data-testid="tweet"]'));
     let success = 0;

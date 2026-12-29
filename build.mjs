@@ -31,6 +31,7 @@ const FILES = [
   'downloader/queue.js',
   'downloader/adapter.js',
   'ui/icons.js',
+  'ui/logo.js',
   'ui/styles.js',
   'ui/dashboard.js',
   'main.js'
@@ -38,24 +39,25 @@ const FILES = [
 
 const pkg = {
   name: 'x-media-collector',
-  version: '1.0.9'
+  version: '1.1.0'
 };
 
 const REPO = {
-  homepage: 'https://github.com/guanyisheng/gb',
-  rawBase: 'https://raw.githubusercontent.com/guanyisheng/gb/main'
+  homepage: 'https://github.com/guanyisheng/x-video-collection-batch-download',
+  rawBase: 'https://raw.githubusercontent.com/guanyisheng/x-video-collection-batch-download/main'
 };
 
 const UPDATE_URL = `${REPO.rawBase}/dist/x-media-collector.meta.js`;
 const DOWNLOAD_URL = `${REPO.rawBase}/dist/x-media-collector.user.js`;
 
 const META = `// ==UserScript==
-// @name         X Media Collector — X 个人媒体收藏管理器
+// @name         路南X助手
 // @namespace    ${REPO.homepage}
 // @version      ${pkg.version}
-// @description  管理 X（Twitter）点赞与书签中的图片、视频、GIF；本地 IndexedDB 存储、自定义标签、搜索筛选、多选批量下载；下载适配「视频下载助手 - 多平台 0.2.10」X 模块。
+// @description  路南X助手：整理 X 点赞与书签中的图片、视频、GIF，支持搜索、标签和批量下载。
 // @author       guanyisheng
 // @license      MIT
+// @icon         ${REPO.rawBase}/assets/logo.png
 // @homepageURL  ${REPO.homepage}
 // @supportURL   ${REPO.homepage}/issues
 // @updateURL    ${UPDATE_URL}
@@ -102,7 +104,7 @@ for (const rel of FILES) {
 
 const banner = `
 /* ============================================================
- * X Media Collector v${pkg.version}
+ * 路南X助手 v${pkg.version}
  * 单文件构建产物 — 由 build.mjs 自动生成，请修改 src/ 后重新构建
  * 下载引擎：移植自「视频下载助手 - 多平台 v0.2.10」(MIT, Makoto)
  * 数据存储：浏览器本地 IndexedDB（数据库 x-media-collector）
